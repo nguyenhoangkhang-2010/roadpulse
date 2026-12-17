@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+
+# Node / Next.js (apps/web has its own .gitignore too)
+node_modules/
+.next/
+
+# ML artifacts: keep out of git, publish to Hugging Face Hub / DVC instead
+ml/data/
+ml/runs/
+*.pt
+*.onnx
+*.tflite
+*.mlpackage/
+
+# Env and OS
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

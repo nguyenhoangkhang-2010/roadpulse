@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: roadpulse
+      POSTGRES_PASSWORD: roadpulse
+      POSTGRES_DB: roadpulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roadpulse"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ../services/api
+    environment:
+      DATABASE_URL: postgresql+psycopg://roadpulse:roadpulse@db:5432/roadpulse
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
