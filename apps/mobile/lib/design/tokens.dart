@@ -36,21 +36,49 @@ abstract final class Motion {
 /// Type scale modelled on the iOS text styles. The font family is left to the
 /// platform: San Francisco on iOS, Roboto on Android.
 abstract final class RPText {
-  static const largeTitle =
-      TextStyle(fontSize: 34, height: 41 / 34, fontWeight: FontWeight.w700, letterSpacing: 0.2);
-  static const title1 =
-      TextStyle(fontSize: 28, height: 34 / 28, fontWeight: FontWeight.w700, letterSpacing: 0.2);
-  static const title2 =
-      TextStyle(fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w700, letterSpacing: 0.1);
+  static const largeTitle = TextStyle(
+    fontSize: 34,
+    height: 41 / 34,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.2,
+  );
+  static const title1 = TextStyle(
+    fontSize: 28,
+    height: 34 / 28,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.2,
+  );
+  static const title2 = TextStyle(
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.1,
+  );
   static const title3 = TextStyle(fontSize: 20, height: 25 / 20, fontWeight: FontWeight.w600);
-  static const headline =
-      TextStyle(fontSize: 17, height: 22 / 17, fontWeight: FontWeight.w600, letterSpacing: -0.2);
-  static const body =
-      TextStyle(fontSize: 17, height: 22 / 17, fontWeight: FontWeight.w400, letterSpacing: -0.2);
-  static const callout =
-      TextStyle(fontSize: 16, height: 21 / 16, fontWeight: FontWeight.w400, letterSpacing: -0.15);
-  static const subhead =
-      TextStyle(fontSize: 15, height: 20 / 15, fontWeight: FontWeight.w400, letterSpacing: -0.1);
+  static const headline = TextStyle(
+    fontSize: 17,
+    height: 22 / 17,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.2,
+  );
+  static const body = TextStyle(
+    fontSize: 17,
+    height: 22 / 17,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.2,
+  );
+  static const callout = TextStyle(
+    fontSize: 16,
+    height: 21 / 16,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.15,
+  );
+  static const subhead = TextStyle(
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w400,
+    letterSpacing: -0.1,
+  );
   static const footnote = TextStyle(fontSize: 13, height: 18 / 13, fontWeight: FontWeight.w400);
   static const caption = TextStyle(fontSize: 12, height: 16 / 12, fontWeight: FontWeight.w500);
   static const tabLabel = TextStyle(fontSize: 11, height: 13 / 11, fontWeight: FontWeight.w600);

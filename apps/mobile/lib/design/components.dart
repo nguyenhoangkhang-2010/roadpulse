@@ -48,10 +48,13 @@ class RPButton extends StatelessWidget {
               Icon(icon, size: compact ? 18 : 20, color: fg),
               const SizedBox(width: Space.xs),
             ],
-            Text(label, style: (compact ? RPText.subhead : RPText.headline).copyWith(
-              color: fg,
-              fontWeight: FontWeight.w600,
-            )),
+            Text(
+              label,
+              style: (compact ? RPText.subhead : RPText.headline).copyWith(
+                color: fg,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),
@@ -138,7 +141,11 @@ class StateView extends StatelessWidget {
             child: Icon(icon, size: 26, color: iconColor ?? c.labelSecondary),
           ),
           const SizedBox(height: Space.md),
-          Text(title, textAlign: TextAlign.center, style: RPText.headline.copyWith(color: c.label)),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: RPText.headline.copyWith(color: c.label),
+          ),
           const SizedBox(height: Space.xxs),
           Text(
             message,
@@ -173,7 +180,10 @@ class Skeleton extends StatefulWidget {
 }
 
 class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
 
   @override
   void didChangeDependencies() {
@@ -199,7 +209,10 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
       child: Container(
         width: widget.width,
         height: widget.height,
-        decoration: BoxDecoration(color: c.fill, borderRadius: BorderRadius.circular(widget.radius)),
+        decoration: BoxDecoration(
+          color: c.fill,
+          borderRadius: BorderRadius.circular(widget.radius),
+        ),
       ),
     );
   }
@@ -227,7 +240,12 @@ void showToast(
 }
 
 class _Toast extends StatefulWidget {
-  const _Toast({required this.message, required this.icon, required this.onDismissed, this.iconColor});
+  const _Toast({
+    required this.message,
+    required this.icon,
+    required this.onDismissed,
+    this.iconColor,
+  });
 
   final String message;
   final IconData icon;
@@ -290,10 +308,13 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
                       Icon(widget.icon, size: 22, color: widget.iconColor ?? c.success),
                       const SizedBox(width: Space.xs),
                       Flexible(
-                        child: Text(widget.message, style: RPText.subhead.copyWith(
-                          color: c.label,
-                          fontWeight: FontWeight.w600,
-                        )),
+                        child: Text(
+                          widget.message,
+                          style: RPText.subhead.copyWith(
+                            color: c.label,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ],
                   ),

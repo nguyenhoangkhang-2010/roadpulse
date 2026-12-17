@@ -36,7 +36,9 @@ class GlassTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = tone == GlassTone.dark ? RPColors.dark : context.rp;
     final duration = Motion.of(context, Motion.standard);
-    final lens = tone == GlassTone.dark ? Colors.white.withValues(alpha: 0.16) : c.accent.withValues(alpha: 0.13);
+    final lens = tone == GlassTone.dark
+        ? Colors.white.withValues(alpha: 0.16)
+        : c.accent.withValues(alpha: 0.13);
 
     return Semantics(
       container: true,
@@ -57,7 +59,10 @@ class GlassTabBar extends StatelessWidget {
                 bottom: 0,
                 width: _itemWidth,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(color: lens, borderRadius: BorderRadius.circular(Radii.capsule)),
+                  decoration: BoxDecoration(
+                    color: lens,
+                    borderRadius: BorderRadius.circular(Radii.capsule),
+                  ),
                 ),
               ),
               Row(

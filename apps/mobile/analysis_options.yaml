@@ -26,3 +26,7 @@ linter:
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
+
+# The code base is written at 100 columns; CI checks it with `dart format`.
+formatter:
+  page_width: 100

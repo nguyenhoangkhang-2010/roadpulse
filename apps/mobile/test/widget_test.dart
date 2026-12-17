@@ -10,18 +10,20 @@ void main() {
     final client = MockClient((request) async {
       expect(request.url.path, '/reports');
       return http.Response.bytes(
-        utf8.encode(jsonEncode([
-          {
-            'id': 1,
-            'lat': 10.7769,
-            'lng': 106.7009,
-            'label': 'pothole',
-            'confidence': 0.91,
-            'source': 'detector',
-            'note': null,
-            'created_at': '2026-12-12T08:00:00Z',
-          }
-        ])),
+        utf8.encode(
+          jsonEncode([
+            {
+              'id': 1,
+              'lat': 10.7769,
+              'lng': 106.7009,
+              'label': 'pothole',
+              'confidence': 0.91,
+              'source': 'detector',
+              'note': null,
+              'created_at': '2026-12-12T08:00:00Z',
+            },
+          ]),
+        ),
         200,
       );
     });
@@ -43,8 +45,10 @@ void main() {
       );
     });
 
-    final report = await ApiClient(client: client, baseUrl: 'http://test')
-        .createReport(lat: 10.8, lng: 106.6, label: ReportLabel.flood);
+    final report = await ApiClient(
+      client: client,
+      baseUrl: 'http://test',
+    ).createReport(lat: 10.8, lng: 106.6, label: ReportLabel.flood);
 
     expect(report.id, 7);
     expect(report.label, ReportLabel.flood);

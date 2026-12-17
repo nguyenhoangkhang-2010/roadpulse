@@ -96,7 +96,10 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   /// Glides the camera to [dest] instead of jumping.
   void _flyTo(LatLng dest, double zoom) {
     final from = _map.camera;
-    final controller = AnimationController(vsync: this, duration: Motion.of(context, Motion.emphasized));
+    final controller = AnimationController(
+      vsync: this,
+      duration: Motion.of(context, Motion.emphasized),
+    );
     final t = CurvedAnimation(parent: controller, curve: Motion.curve);
     final lat = Tween(begin: from.center.latitude, end: dest.latitude);
     final lng = Tween(begin: from.center.longitude, end: dest.longitude);
@@ -104,7 +107,9 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
     // Keep the pin in the upper part of the screen, clear of the detail sheet.
     final offset = Offset(0, -MediaQuery.sizeOf(context).height * 0.18);
     controller
-      ..addListener(() => _map.move(LatLng(lat.evaluate(t), lng.evaluate(t)), z.evaluate(t), offset: offset))
+      ..addListener(
+        () => _map.move(LatLng(lat.evaluate(t), lng.evaluate(t)), z.evaluate(t), offset: offset),
+      )
       ..addStatusListener((s) {
         if (s == AnimationStatus.completed) controller.dispose();
       })
@@ -162,7 +167,11 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
                         point: LatLng(r.lat, r.lng),
                         width: 52,
                         height: 52,
-                        child: _Pin(report: r, selected: r.id == _selectedId, onTap: () => _open(r)),
+                        child: _Pin(
+                          report: r,
+                          selected: r.id == _selectedId,
+                          onTap: () => _open(r),
+                        ),
                       ),
                   ],
                 ),
@@ -255,7 +264,10 @@ class _Pin extends StatelessWidget {
             curve: Motion.curve,
             width: selected ? 50 : 30,
             height: selected ? 50 : 30,
-            decoration: BoxDecoration(color: color.withValues(alpha: selected ? 0.28 : 0), shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: selected ? 0.28 : 0),
+              shape: BoxShape.circle,
+            ),
           ),
           AnimatedScale(
             scale: selected ? 1.15 : 1,
@@ -268,7 +280,9 @@ class _Pin extends StatelessWidget {
                 color: color,
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2.5),
-                boxShadow: const [BoxShadow(color: Color(0x4D000000), blurRadius: 8, offset: Offset(0, 3))],
+                boxShadow: const [
+                  BoxShadow(color: Color(0x4D000000), blurRadius: 8, offset: Offset(0, 3)),
+                ],
               ),
               child: Icon(report.label.icon, size: 15, color: Colors.white),
             ),
@@ -366,7 +380,8 @@ class _ReportsSheet extends StatelessWidget {
           selected: sorted[i].id == selectedId,
           onTap: () => onOpen(sorted[i]),
         ),
-        separatorBuilder: (_, _) => Divider(height: 0.5, thickness: 0.5, indent: 72, color: c.separator),
+        separatorBuilder: (_, _) =>
+            Divider(height: 0.5, thickness: 0.5, indent: 72, color: c.separator),
       );
     }
 
@@ -445,7 +460,12 @@ class _ReportsSheet extends StatelessWidget {
 }
 
 class _FilterPill extends StatelessWidget {
-  const _FilterPill({required this.label, required this.count, required this.active, required this.onTap});
+  const _FilterPill({
+    required this.label,
+    required this.count,
+    required this.active,
+    required this.onTap,
+  });
 
   final ReportLabel label;
   final int count;
@@ -479,7 +499,10 @@ class _FilterPill extends StatelessWidget {
                 duration: duration,
                 width: 8,
                 height: 8,
-                decoration: BoxDecoration(color: active ? tint : c.labelTertiary, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: active ? tint : c.labelTertiary,
+                  shape: BoxShape.circle,
+                ),
               ),
               const SizedBox(width: 6),
               Text(
@@ -492,7 +515,10 @@ class _FilterPill extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 '$count',
-                style: RPText.footnote.copyWith(color: c.labelSecondary, fontFeatures: RPText.tabular),
+                style: RPText.footnote.copyWith(
+                  color: c.labelSecondary,
+                  fontFeatures: RPText.tabular,
+                ),
               ),
             ],
           ),
@@ -531,7 +557,10 @@ class _ReportRow extends StatelessWidget {
             Container(
               width: 40,
               height: 40,
-              decoration: BoxDecoration(color: tint.withValues(alpha: 0.14), shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                color: tint.withValues(alpha: 0.14),
+                shape: BoxShape.circle,
+              ),
               child: Icon(r.label.icon, size: 20, color: tint),
             ),
             const SizedBox(width: Space.sm),
@@ -543,7 +572,10 @@ class _ReportRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${timeAgo(r.createdAt)} · $meta',
-                    style: RPText.footnote.copyWith(color: c.labelSecondary, fontFeatures: RPText.tabular),
+                    style: RPText.footnote.copyWith(
+                      color: c.labelSecondary,
+                      fontFeatures: RPText.tabular,
+                    ),
                   ),
                 ],
               ),

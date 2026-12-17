@@ -41,7 +41,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   static const _tabs = [
-    GlassTab(label: 'Ghi nhận', icon: Icons.photo_camera_outlined, selectedIcon: Icons.photo_camera_rounded),
+    GlassTab(
+      label: 'Ghi nhận',
+      icon: Icons.photo_camera_outlined,
+      selectedIcon: Icons.photo_camera_rounded,
+    ),
     GlassTab(label: 'Bản đồ', icon: Icons.map_outlined, selectedIcon: Icons.map_rounded),
   ];
 
@@ -74,7 +78,11 @@ class _HomePageState extends State<HomePage> {
           children: [
             _TabLayer(
               active: _tab == 0,
-              child: ReportScreen(api: widget.api, active: _tab == 0, onSent: () => _mapRefresh.value++),
+              child: ReportScreen(
+                api: widget.api,
+                active: _tab == 0,
+                onSent: () => _mapRefresh.value++,
+              ),
             ),
             _TabLayer(
               active: _tab == 1,
