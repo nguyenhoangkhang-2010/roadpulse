@@ -1,4 +1,7 @@
-"""RoadPulse API: receives road-damage reports from the mobile app and serves them to the web map."""
+"""RoadPulse API.
+
+Receives road-damage reports from the mobile app and serves them to the web map.
+"""
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware

@@ -73,7 +73,10 @@ class ReportDetailSheet extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${timeAgo(r.createdAt)} · ${clockAndDate(r.createdAt)}',
-                      style: RPText.subhead.copyWith(color: c.labelSecondary, fontFeatures: RPText.tabular),
+                      style: RPText.subhead.copyWith(
+                        color: c.labelSecondary,
+                        fontFeatures: RPText.tabular,
+                      ),
                     ),
                   ],
                 ),
@@ -101,7 +104,12 @@ class ReportDetailSheet extends StatelessWidget {
                 trailing: Pressable(
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: '${r.lat}, ${r.lng}'));
-                    showToast(context, message: 'Đã sao chép toạ độ', icon: Icons.content_copy_rounded, iconColor: c.info);
+                    showToast(
+                      context,
+                      message: 'Đã sao chép toạ độ',
+                      icon: Icons.content_copy_rounded,
+                      iconColor: c.info,
+                    );
                   },
                   semanticLabel: 'Sao chép toạ độ',
                   child: Padding(
@@ -188,7 +196,10 @@ class _InfoRow extends StatelessWidget {
               children: [
                 Text(title, style: RPText.footnote.copyWith(color: c.labelSecondary)),
                 const SizedBox(height: 1),
-                Text(value, style: RPText.body.copyWith(color: c.label, fontFeatures: RPText.tabular)),
+                Text(
+                  value,
+                  style: RPText.body.copyWith(color: c.label, fontFeatures: RPText.tabular),
+                ),
               ],
             ),
           ),
@@ -221,7 +232,10 @@ class _ConfidenceRow extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text('Độ tin cậy của AI', style: RPText.footnote.copyWith(color: c.labelSecondary)),
+                    Text(
+                      'Độ tin cậy của AI',
+                      style: RPText.footnote.copyWith(color: c.labelSecondary),
+                    ),
                     const Spacer(),
                     Text(
                       '${(value * 100).round()}%',

@@ -38,21 +38,21 @@ class Report {
   final DateTime createdAt;
 
   factory Report.fromJson(Map<String, dynamic> json) => Report(
-        id: json['id'] as int,
-        lat: (json['lat'] as num).toDouble(),
-        lng: (json['lng'] as num).toDouble(),
-        label: ReportLabel.parse(json['label'] as String),
-        source: json['source'] as String? ?? 'manual',
-        confidence: (json['confidence'] as num?)?.toDouble(),
-        note: json['note'] as String?,
-        createdAt: DateTime.parse(json['created_at'] as String),
-      );
+    id: json['id'] as int,
+    lat: (json['lat'] as num).toDouble(),
+    lng: (json['lng'] as num).toDouble(),
+    label: ReportLabel.parse(json['label'] as String),
+    source: json['source'] as String? ?? 'manual',
+    confidence: (json['confidence'] as num?)?.toDouble(),
+    note: json['note'] as String?,
+    createdAt: DateTime.parse(json['created_at'] as String),
+  );
 }
 
 class ApiClient {
   ApiClient({http.Client? client, String? baseUrl})
-      : _client = client ?? http.Client(),
-        _baseUrl = baseUrl ?? apiUrl;
+    : _client = client ?? http.Client(),
+      _baseUrl = baseUrl ?? apiUrl;
 
   final http.Client _client;
   final String _baseUrl;

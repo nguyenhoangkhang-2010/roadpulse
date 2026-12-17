@@ -105,20 +105,24 @@ class _ReportScreenState extends State<ReportScreen> {
   Future<void> _initGps() async {
     try {
       await _ensureLocationPermission();
-      _gpsSub = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 3),
-      ).listen(
-        (p) {
-          if (!mounted) return;
-          setState(() {
-            _position = p;
-            _gpsError = null;
-          });
-        },
-        onError: (_) {
-          if (mounted) setState(() => _gpsError = 'Mất tín hiệu GPS');
-        },
-      );
+      _gpsSub =
+          Geolocator.getPositionStream(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.high,
+              distanceFilter: 3,
+            ),
+          ).listen(
+            (p) {
+              if (!mounted) return;
+              setState(() {
+                _position = p;
+                _gpsError = null;
+              });
+            },
+            onError: (_) {
+              if (mounted) setState(() => _gpsError = 'Mất tín hiệu GPS');
+            },
+          );
     } catch (e) {
       if (mounted) setState(() => _gpsError = _message(e));
     }
@@ -147,7 +151,12 @@ class _ReportScreenState extends State<ReportScreen> {
     } catch (e) {
       HapticFeedback.heavyImpact();
       if (mounted) {
-        showToast(context, message: _message(e), icon: Icons.error_rounded, iconColor: context.rp.danger);
+        showToast(
+          context,
+          message: _message(e),
+          icon: Icons.error_rounded,
+          iconColor: context.rp.danger,
+        );
       }
     } finally {
       if (mounted) setState(() => _send = _SendState.idle);
@@ -401,7 +410,11 @@ class _CameraUnavailable extends StatelessWidget {
         children: [
           const Icon(Icons.no_photography_rounded, size: 34, color: Color(0x99FFFFFF)),
           const SizedBox(height: Space.sm),
-          Text(reason, textAlign: TextAlign.center, style: RPText.headline.copyWith(color: c.label)),
+          Text(
+            reason,
+            textAlign: TextAlign.center,
+            style: RPText.headline.copyWith(color: c.label),
+          ),
           const SizedBox(height: Space.xxs),
           Text(
             'Bạn vẫn gửi được báo cáo bằng vị trí hiện tại.',
@@ -471,16 +484,24 @@ class _CategoryPicker extends StatelessWidget {
                                 Icon(
                                   label.icon,
                                   size: 22,
-                                  color: label == selected ? label.color(RPColors.light) : Colors.white70,
+                                  color: label == selected
+                                      ? label.color(RPColors.light)
+                                      : Colors.white70,
                                 ),
                                 const SizedBox(height: 3),
                                 AnimatedDefaultTextStyle(
                                   duration: duration,
                                   style: RPText.caption.copyWith(
                                     color: label == selected ? const Color(0xFF111214) : c.label,
-                                    fontWeight: label == selected ? FontWeight.w700 : FontWeight.w500,
+                                    fontWeight: label == selected
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
                                   ),
-                                  child: Text(label.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                  child: Text(
+                                    label.title,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                               ],
                             ),
@@ -512,13 +533,23 @@ class _SendButton extends StatelessWidget {
     final duration = Motion.of(context, Motion.standard);
     final core = state == _SendState.sent ? RPColors.light.success : color;
     final Widget glyph = switch (state) {
-      _SendState.idle => const Icon(Icons.arrow_upward_rounded, key: ValueKey('idle'), size: 32, color: Colors.white),
+      _SendState.idle => const Icon(
+        Icons.arrow_upward_rounded,
+        key: ValueKey('idle'),
+        size: 32,
+        color: Colors.white,
+      ),
       _SendState.sending => const SizedBox.square(
-          key: ValueKey('sending'),
-          dimension: 26,
-          child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white),
-        ),
-      _SendState.sent => const Icon(Icons.check_rounded, key: ValueKey('sent'), size: 34, color: Colors.white),
+        key: ValueKey('sending'),
+        dimension: 26,
+        child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white),
+      ),
+      _SendState.sent => const Icon(
+        Icons.check_rounded,
+        key: ValueKey('sent'),
+        size: 34,
+        color: Colors.white,
+      ),
     };
 
     return Column(

@@ -7,25 +7,25 @@ import 'colors.dart';
 /// holds only what the server sends.
 extension ReportLabelStyle on ReportLabel {
   String get title => switch (this) {
-        ReportLabel.pothole => 'Ổ gà',
-        ReportLabel.crack => 'Vết nứt',
-        ReportLabel.flood => 'Ngập nước',
-        ReportLabel.other => 'Khác',
-      };
+    ReportLabel.pothole => 'Ổ gà',
+    ReportLabel.crack => 'Vết nứt',
+    ReportLabel.flood => 'Ngập nước',
+    ReportLabel.other => 'Khác',
+  };
 
   IconData get icon => switch (this) {
-        ReportLabel.pothole => Icons.trip_origin_rounded,
-        ReportLabel.crack => Icons.bolt_rounded,
-        ReportLabel.flood => Icons.water_drop_rounded,
-        ReportLabel.other => Icons.flag_rounded,
-      };
+    ReportLabel.pothole => Icons.trip_origin_rounded,
+    ReportLabel.crack => Icons.bolt_rounded,
+    ReportLabel.flood => Icons.water_drop_rounded,
+    ReportLabel.other => Icons.flag_rounded,
+  };
 
   Color color(RPColors c) => switch (this) {
-        ReportLabel.pothole => c.pothole,
-        ReportLabel.crack => c.crack,
-        ReportLabel.flood => c.flood,
-        ReportLabel.other => c.other,
-      };
+    ReportLabel.pothole => c.pothole,
+    ReportLabel.crack => c.crack,
+    ReportLabel.flood => c.flood,
+    ReportLabel.other => c.other,
+  };
 }
 
 extension ReportStyle on Report {
